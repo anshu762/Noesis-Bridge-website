@@ -1,0 +1,824 @@
+Create a premium, modern B2B SaaS website homepage for a product called:
+
+NOESIS NEXUS
+
+Noesis Nexus is an SAT intelligence and performance platform built for schools, SAT coaching institutes, and education institutions.
+
+IMPORTANT:
+This is NOT a generic EdTech website.
+Do NOT make it look like EdisonOS, a tutoring website, an LMS, or a children's education product.
+
+The visual identity should feel like:
+- premium AI/SaaS
+- intelligent
+- analytical
+- sophisticated
+- minimal
+- modern
+- institutional
+- trustworthy
+
+Think:
+Linear + Notion + premium AI analytics software + modern education technology.
+
+==================================================
+BRAND / VISUAL SYSTEM
+==================================================
+
+Background:
+#FFFFFF
+
+Primary text:
+#111318
+
+Secondary text:
+#68707C
+
+Muted text:
+#9299A3
+
+Borders:
+#E8E7EC
+
+Soft background:
+#FAF9FC
+
+Primary purple:
+#6D4AFF
+
+Dark purple:
+#5636D9
+
+Soft purple:
+#F3F0FF
+
+Purple border:
+#DDD6FE
+
+Use PURPLE as the only accent color.
+
+Do NOT use blue.
+
+Do NOT use gradients.
+
+Do NOT use multiple accent colors.
+
+Purple should be used sparingly for:
+- important words
+- primary CTA
+- active navigation
+- data highlights
+- product insights
+- small indicators
+- hover states
+
+The majority of the website must remain white, black, grey and very subtle purple.
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Use a modern grotesk / SaaS typography system similar to:
+Inter, Geist, or SF Pro.
+
+Large headlines:
+- bold / semibold
+- tight letter spacing
+- approximately 58–76px desktop
+- line-height around 0.98–1.05
+
+Body:
+- 16–19px
+- relaxed line-height
+- muted grey
+
+Small labels:
+- 10–12px
+- uppercase
+- letter spacing
+- muted grey or purple
+
+Avoid:
+- serif fonts
+- playful fonts
+- rounded children's typography
+- excessive bold text
+
+==================================================
+GENERAL DESIGN PRINCIPLES
+==================================================
+
+Use:
+- huge whitespace
+- thin 1px borders
+- subtle shadows
+- large rounded corners
+- clean alignment
+- restrained animation
+- high-quality product UI
+- data visualization
+- subtle hover states
+
+Do NOT use:
+- stock photos
+- student photographs
+- cartoon illustrations
+- excessive icons
+- colorful cards
+- giant gradients
+- decorative blobs
+- excessive glassmorphism
+- emoji
+- cheesy education imagery
+
+The PRODUCT INTERFACE should be the primary visual element.
+
+The website should feel like a sophisticated technology product rather than a marketing-heavy education website.
+
+==================================================
+NAVIGATION
+==================================================
+
+Create a fixed navigation bar.
+
+White background with slight transparency and backdrop blur.
+
+Height:
+72px
+
+Left:
+
+Minimal Noesis Nexus logo.
+
+Logo:
+- simple abstract circular / geometric mark
+- black
+- approximately 30–32px
+- sophisticated and minimal
+
+Text:
+
+Noesis Nexus
+
+Make "Nexus" subtly purple.
+
+Navigation centered/right:
+
+Platform
+For Institutions
+How It Works
+Resources
+
+Right:
+
+Primary CTA:
+
+Book a Demo →
+
+Button:
+- black background
+- white text
+- pill shape
+- subtle hover to purple
+
+On mobile:
+replace navigation with hamburger menu.
+
+==================================================
+HERO SECTION
+==================================================
+
+Large whitespace above and below.
+
+Centered layout.
+
+Small pill above headline:
+
+SAT INTELLIGENCE FOR INSTITUTIONS
+
+Small purple dot on left.
+
+Headline:
+
+Know why your
+students aren't improving.
+
+Make:
+"students aren't improving."
+purple.
+
+Do not make the entire headline purple.
+
+Subheadline:
+
+Noesis Nexus gives SAT institutions the intelligence to diagnose every student, prescribe the right intervention, and systematically improve outcomes.
+
+Keep this concise.
+
+Maximum width approximately 680px.
+
+CTA row:
+
+Primary:
+See Noesis in Action →
+
+Purple background
+White text
+
+Secondary:
+Book a Demo
+
+White background
+Black text
+1px grey border
+
+Buttons should be rounded pill buttons.
+
+==================================================
+HERO PRODUCT VISUAL
+==================================================
+
+Immediately below the hero.
+
+This is the most important visual on the page.
+
+Create a large premium SaaS dashboard mockup.
+
+It should look like an actual Noesis Nexus product interface.
+
+Do NOT use generic dashboard UI.
+
+Dashboard should communicate:
+
+EVERY STUDENT. ONE CLEAR NEXT STEP.
+
+Create a browser-style product frame.
+
+Outer:
+- white
+- thin grey border
+- 20–24px radius
+- subtle large shadow
+- approximately 1100px wide
+
+Top browser bar:
+three tiny grey circles
+small URL field:
+
+app.noesisnexus.com / students
+
+Dashboard layout:
+
+LEFT SIDEBAR
+
+Noesis Nexus
+
+Navigation:
+
+Overview
+Students
+Diagnostics
+Interventions
+
+Students should be active.
+
+Active navigation:
+very subtle soft purple background
+purple icon
+black text
+
+Other items:
+grey text
+
+MAIN DASHBOARD
+
+Top heading:
+
+STUDENT INTELLIGENCE
+
+Every student. One clear next step.
+
+Right side:
+small filter pill:
+
+All students ▼
+
+--------------------------------------------------
+METRIC CARDS
+--------------------------------------------------
+
+Three small cards:
+
+STUDENTS
+412
++18 this month
+
+AVERAGE SCORE
+1326
++78 pts
+
+AT RISK
+34
+8.2% of students
+
+Use purple only for positive/change numbers.
+
+Do not make cards colorful.
+
+White cards.
+Grey borders.
+Very subtle shadows.
+
+--------------------------------------------------
+STUDENT LIST
+--------------------------------------------------
+
+Section title:
+
+Students requiring attention
+
+Create 3 student rows.
+
+Student 1:
+Aarav Mehta
+Problem Solving
+1280
++80 pts
+
+Student 2:
+Riya Shah
+Advanced Math
+1410
++60 pts
+
+Student 3:
+Kabir Rao
+Reading & Writing
+1160
++110 pts
+
+Use subtle circular initials avatars.
+
+One student should be selected.
+
+Selected student:
+soft purple background
+purple border
+
+Make the student rows interactive.
+
+When the user clicks a student:
+the diagnosis panel on the right should update.
+
+--------------------------------------------------
+DIAGNOSIS PANEL
+--------------------------------------------------
+
+Title:
+
+Noesis diagnosis
+
+Small purple live indicator:
+
+● Live insight
+
+Then:
+
+PRIMARY SCORE CONSTRAINT
+
+Problem Solving
+
+MASTERY
+
+52%
+
+Create a horizontal progress bar.
+
+Grey track.
+Purple progress.
+
+Then a recommendation card:
+
+RECOMMENDED NEXT ACTION
+
+Targeted Practice
+
+Use a small purple Target icon.
+
+Below:
+
+View full student intelligence →
+
+This should feel like the central intelligence of the product.
+
+==================================================
+SUBTLE INTERACTION
+==================================================
+
+Add micro-interactions.
+
+Examples:
+
+- Student rows highlight on hover.
+- Clicking a student changes the diagnosis panel.
+- Progress bars animate slightly when the dashboard loads.
+- CTA arrows move 3–4px on hover.
+- Cards lift 2–3px on hover.
+- Navigation links subtly darken on hover.
+- Dashboard appears with a subtle fade + upward movement when scrolling into view.
+
+Keep animations sophisticated and restrained.
+
+No excessive animation.
+
+==================================================
+TRUST STRIP
+==================================================
+
+Immediately below the dashboard.
+
+Very minimal.
+
+Text:
+
+BUILT FOR INSTITUTIONS SERIOUS ABOUT SAT OUTCOMES
+
+Below:
+
+Schools
+Test Prep Institutes
+Education Groups
+Academic Programs
+
+Use grey typography.
+
+No fake logos.
+
+Do not invent customer logos.
+
+==================================================
+SECTION 2 — THE PROBLEM
+==================================================
+
+Large whitespace.
+
+Two-column layout.
+
+LEFT:
+
+Small purple label:
+
+THE PROBLEM
+
+Headline:
+
+A score tells you
+where a student is.
+
+Make "where a student is." grey.
+
+Below:
+
+But it doesn't tell you why they're there, what is holding them back, or what the teacher should do next.
+
+RIGHT:
+
+Create a sophisticated diagnostic visualization.
+
+Start with:
+
+STUDENT SCORE
+
+1280
+
++80 pts
+
+Then show a vertical flow:
+
+WHY?
+Problem Solving weakness
+
+WHY?
+Repeated mistake pattern
+
+WHY?
+Low hard-question accuracy
+
+NEXT
+Targeted intervention
+
+The final "NEXT" box should have purple background or purple accent.
+
+This section should visually communicate:
+
+Score → Diagnosis → Action
+
+==================================================
+SECTION 3 — THE NOESIS APPROACH
+==================================================
+
+Background:
+#FAF9FC
+
+Large centered heading.
+
+Small purple label:
+
+THE NOESIS APPROACH
+
+Headline:
+
+From performance data
+to understanding.
+
+Make "understanding." purple.
+
+Below, create four elegant cards in one row desktop / stacked mobile.
+
+01
+DIAGNOSE
+
+Understand exactly where every student stands.
+
+Icon:
+minimal brain / diagnostic icon
+
+02
+UNDERSTAND
+
+Reveal learning and mistake patterns beneath the score.
+
+Icon:
+minimal analytics icon
+
+03
+INTERVENE
+
+Turn insight into a targeted improvement plan.
+
+Icon:
+minimal target icon
+
+04
+IMPROVE
+
+Measure whether the intervention actually worked.
+
+Icon:
+minimal upward trend icon
+
+Cards:
+white
+thin border
+20px radius
+large whitespace
+small icon
+large number
+strong heading
+short description
+
+On hover:
+card moves upward 3px
+subtle shadow
+purple icon
+
+==================================================
+SECTION 4 — CORE DIFFERENTIATION
+==================================================
+
+White background.
+
+Large centered typography.
+
+Small purple label:
+
+THE DIFFERENCE
+
+Headline:
+
+Most platforms tell you
+what happened.
+
+"what happened." grey.
+
+Then slightly smaller gap.
+
+Headline:
+
+Noesis tells you
+what to do next.
+
+"what to do next." purple.
+
+This should be a very minimal typography-led section.
+
+Do not add lots of graphics.
+
+The point is to create a memorable brand statement.
+
+==================================================
+SECTION 5 — FINAL CTA
+==================================================
+
+Dark section.
+
+Background:
+#111318
+
+Large rounded rectangle.
+
+Center aligned.
+
+Small minimal circular icon.
+
+Headline:
+
+Build an SAT program
+that improves every student.
+
+White.
+
+Supporting text:
+
+See how Noesis Nexus can transform the way your institution understands and improves student performance.
+
+Muted white.
+
+CTA:
+
+Book a Demo →
+
+White button.
+Black text.
+
+On hover:
+button becomes purple.
+
+==================================================
+FOOTER
+==================================================
+
+Minimal white footer.
+
+Left:
+
+Noesis Nexus
+
+SAT intelligence for institutions.
+
+Right navigation:
+
+Platform
+For Institutions
+Resources
+Privacy
+Terms
+
+Very small muted typography.
+
+Thin top border.
+
+==================================================
+MOBILE RESPONSIVENESS
+==================================================
+
+Design mobile-first responsive behavior carefully.
+
+On mobile:
+
+Navigation collapses.
+
+Hero headline:
+approximately 44–48px.
+
+Dashboard:
+allow horizontal product framing but make it fully readable.
+
+Do NOT simply shrink the desktop dashboard.
+
+Reorganize the dashboard vertically:
+
+Metrics
+↓
+Students
+↓
+Diagnosis
+
+Four methodology cards stack vertically.
+
+All sections should have approximately 24px side margins.
+
+CTA buttons become full width where appropriate.
+
+==================================================
+IMPORTANT COPY RULE
+==================================================
+
+Do not add unnecessary marketing copy.
+
+Keep language:
+- short
+- intelligent
+- confident
+- precise
+
+Avoid phrases like:
+"revolutionary"
+"game-changing"
+"next-generation"
+"unlock your potential"
+"empower students"
+"transform education"
+
+Do not use generic SaaS filler copy.
+
+==================================================
+IMPORTANT PRODUCT POSITIONING
+==================================================
+
+The homepage must communicate this hierarchy:
+
+1. Noesis Nexus is SAT intelligence for institutions.
+
+2. It helps institutions understand WHY students are performing the way they are.
+
+3. It converts diagnosis into targeted intervention.
+
+4. It allows institutions to systematically improve student outcomes.
+
+The website should NOT primarily position Noesis as:
+- a question bank
+- a mock test platform
+- an LMS
+- a generic analytics platform
+
+Mocks, questions, assessments and parent reporting are supporting capabilities.
+
+The core story is:
+
+DIAGNOSE
+↓
+UNDERSTAND
+↓
+INTERVENE
+↓
+IMPROVE
+
+==================================================
+SOURCE-BASED PRODUCT DIFFERENTIATORS
+==================================================
+
+Use these real product capabilities when relevant:
+
+Learning DNA
+31 Subdomain Analytics
+Deterministic Diagnostic Framework
+Targeted Practice + Improvement Plan
+Early Weak Student Identification
+Hard Question Mastery
+20+ Bluebook Format Mocks
+1000+ Questions
+Custom Assessment Creation
+Parent Dashboard + Notification System
+One-page Parent Report
+Behavioral Learning & Mistake Pattern Analysis
+Systemic SAT Score Improvement Dashboard
+Easy Data Migration
+Improvement & Confidence Trends
+
+Do not invent additional product capabilities or statistics.
+
+==================================================
+FINAL DESIGN FEEL
+==================================================
+
+The finished homepage should feel:
+
+QUIET
+INTELLIGENT
+PRECISE
+PREMIUM
+TECHNICAL
+TRUSTWORTHY
+
+It should look like software that an ambitious SAT institution would trust with its student performance data.
+
+The design should make the user think:
+
+"This isn't another SAT test platform."
+
+"It understands student performance."
+
+"It tells me what to do next."
+
+Use PURPLE as the signature visual cue throughout the experience.
+
+No blue anywhere.
+No gradients.
+No stock images.
+No cartoon illustrations.
+No excessive decoration.
+No pricing section.
+No pricing navigation item.
+
+The page should be approximately 6–7 screen heights on desktop and feel spacious rather than crowded.
