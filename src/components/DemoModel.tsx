@@ -107,7 +107,7 @@ function DemoModal({ isOpen, onClose }: DemoModalProps) {
             </div>
             <div className="tx-sans text-lg font-semibold text-[#111318]">Request received</div>
             <p className="tx-sans text-sm text-[#68707C] mt-2">
-              We'll reach out within 1 business day to schedule your demo.
+              We'll reach out within business day to schedule your demo.
             </p>
             <button
               onClick={handleClose}
@@ -239,7 +239,7 @@ function DemoModal({ isOpen, onClose }: DemoModalProps) {
             </button>
 
             <p className="tx-sans text-[11px] text-[#9299A3] text-center">
-              By submitting, you agree to be contacted by TestXperts regarding your demo request.
+              By submitting, you agree to be contacted by Noesis Bridge regarding your demo request.
             </p>
           </form>
         )}
