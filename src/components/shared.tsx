@@ -55,7 +55,7 @@ export function Nav({ activePage = '' }: { activePage?: string }) {
             style={{ display: 'flex', alignItems: 'center', gap: '9px', cursor: 'pointer' }}
           >
              <div className="flex flex-center gap-9 cursor-pointer max-w-[150px] max-h-[100px]">
-              <img src="logo-removebg-preview.png" alt="Noesis Bridge" className="max-w-full max-h-full" />
+              <img src="./public/logo-removebg-preview.png" alt="Noesis Bridge" className="max-w-full max-h-full" />
              </div>
           </div>
 
@@ -134,7 +134,7 @@ export function Footer() {
             </span>
           </div> */}
           <div className="flex flex-center gap-9 cursor-pointer mt-10">
-              <img src="logo-removebg-preview.png" alt="Noesis Bridge" className="max-w-[150px] max-h-[100px]" />
+              <img src="./public/logo-removebg-preview.png" alt="Noesis Bridge" className="max-w-[150px] max-h-[100px]" />
           </div>
           <p style={{ fontSize: '12px', color: '#9299A3' }}>SAT intelligence for institutions.</p>
         </div>
