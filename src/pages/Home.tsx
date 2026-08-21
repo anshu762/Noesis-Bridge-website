@@ -501,7 +501,7 @@ function ApproachSection() {
 
 function IntelligenceSection() {
   const [tab, setTab] = useState(0)
-  const tabs = ['Learning DNA', 'Mistake Patterns', 'Score Trajectory', 'Intervention Plan']
+  const tabs = ['Learning DNA', 'Mistake Patterns', 'Score Trajectory']
    const [demoOpen, setDemoOpen] = useState(false)
   const panels = [
     { headline: '31 Subdomain Analytics', sub: 'Every student mapped across every SAT domain — not just a total score, but a precise capability fingerprint.',
