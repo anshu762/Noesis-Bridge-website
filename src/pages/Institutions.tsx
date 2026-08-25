@@ -92,51 +92,150 @@ function LineChart({ animated }: { animated: boolean }) {
 // ─── Program improvement chart ────────────────────────────────────────────────
 
 function ImprovementChart({ animated }: { animated: boolean }) {
-  const W = 480, H = 120
-  const pad = { l: 56, r: 24, t: 12, b: 28 }
-  const cw = W - pad.l - pad.r
-  const ch = H - pad.t - pad.b
+  const W = 520
+  const H = 190
+  const pad = { l: 54, r: 24, t: 16, b: 38 }
+  const chartWidth = W - pad.l - pad.r
+  const chartHeight = H - pad.t - pad.b
+
+  const attempts = ['Mock 1', 'Mock 2', 'Mock 3', 'Mock 4', 'Mock 5']
 
   const series = [
-    { label: 'Baseline', scores: [1190, 1195, 1200, 1198, 1202], color: '#C8CBD0', dash: '6 4' },
-    { label: 'Current', scores: [1190, 1218, 1248, 1272, 1326], color: '#5B2BDB', dash: '' },
-    { label: 'Target', scores: [1190, 1240, 1290, 1340, 1400], color: '#DDD6FE', dash: '4 4' },
+    {
+      label: 'Reading & Writing',
+      scores: [560, 590, 610, 640, 680],
+      color: '#5B2BDB',
+    },
+    {
+      label: 'Math',
+      scores: [520, 540, 555, 575, 600],
+      color: '#9299A3',
+    },
+    {
+      label: 'Total',
+      scores: [1080, 1130, 1165, 1215, 1280],
+      color: '#111318',
+    },
   ]
 
-  const minS = 1170, maxS = 1420
-  const toX = (i: number) => pad.l + (i / 4) * cw
-  const toY = (v: number) => pad.t + ch - ((v - minS) / (maxS - minS)) * ch
+  const minScore = 400
+  const maxScore = 1600
+
+  const toX = (index: number) =>
+    pad.l + (index / (attempts.length - 1)) * chartWidth
+
+  const toY = (score: number) =>
+    pad.t +
+    chartHeight -
+    ((score - minScore) / (maxScore - minScore)) * chartHeight
 
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <clipPath id="improvClip">
-          <rect x={pad.l} y={0} width={animated ? cw : 0} height={H}
-            style={{ transition: 'width 1.3s cubic-bezier(0.22,1,0.36,1)' }}
+    <svg
+      width="100%"
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="Mock test score trends"
+    >
+      {[400, 800, 1200, 1600].map((score) => (
+        <g key={score}>
+          <line
+            x1={pad.l}
+            y1={toY(score)}
+            x2={W - pad.r}
+            y2={toY(score)}
+            stroke="#F0F0F3"
+            strokeWidth="1"
           />
-        </clipPath>
-      </defs>
-      {[1200, 1280, 1360].map(v => (
-        <g key={v}>
-          <line x1={pad.l} y1={toY(v)} x2={W - pad.r} y2={toY(v)} stroke="#F0F0F3" strokeWidth="1" />
-          <text x={pad.l - 6} y={toY(v) + 4} textAnchor="end" fontSize="8" fill="#9299A3" fontFamily="Inter,sans-serif">{v}</text>
+          <text
+            x={pad.l - 8}
+            y={toY(score) + 4}
+            textAnchor="end"
+            fontSize="9"
+            fill="#9299A3"
+            fontFamily="Inter,sans-serif"
+          >
+            {score}
+          </text>
         </g>
       ))}
-      {series.map(s => (
-        <polyline key={s.label}
-          points={s.scores.map((v, i) => `${toX(i)},${toY(v)}`).join(' ')}
-          fill="none" stroke={s.color} strokeWidth={s.label === 'Current' ? 2 : 1.5}
-          strokeDasharray={s.dash} strokeLinecap="round" strokeLinejoin="round"
-          clipPath="url(#improvClip)"
-        />
+
+      {series.map((item) => {
+        const points = item.scores
+          .map((score, index) => `${toX(index)},${toY(score)}`)
+          .join(' ')
+
+        return (
+          <g key={item.label}>
+            <polyline
+              points={points}
+              fill="none"
+              stroke={item.color}
+              strokeWidth={item.label === 'Total' ? 2.5 : 2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{
+                opacity: animated ? 1 : 0,
+                transition: 'opacity .8s ease',
+              }}
+            />
+
+            {item.scores.map((score, index) => (
+              <circle
+                key={`${item.label}-${index}`}
+                cx={toX(index)}
+                cy={toY(score)}
+                r="3.5"
+                fill={item.color}
+                style={{
+                  opacity: animated ? 1 : 0,
+                  transition: `opacity .35s ease ${index * 100}ms`,
+                }}
+              />
+            ))}
+          </g>
+        )
+      })}
+
+      {attempts.map((attempt, index) => (
+        <text
+          key={attempt}
+          x={toX(index)}
+          y={H - 15}
+          textAnchor="middle"
+          fontSize="9"
+          fill="#9299A3"
+          fontFamily="Inter,sans-serif"
+        >
+          {attempt}
+        </text>
       ))}
-      {/* Legend */}
-      {series.map((s, i) => (
-        <g key={s.label}>
-          <line x1={pad.l + i * 100} y1={H - 6} x2={pad.l + i * 100 + 16} y2={H - 6} stroke={s.color} strokeWidth="2" strokeDasharray={s.dash} />
-          <text x={pad.l + i * 100 + 20} y={H - 2} fontSize="8.5" fill="#9299A3" fontFamily="Inter,sans-serif">{s.label}</text>
-        </g>
-      ))}
+
+      {series.map((item, index) => {
+        const legendX = pad.l + index * 145
+
+        return (
+          <g key={`legend-${item.label}`}>
+            <line
+              x1={legendX}
+              y1={H - 1}
+              x2={legendX + 16}
+              y2={H - 1}
+              stroke={item.color}
+              strokeWidth="2"
+            />
+            <text
+              x={legendX + 22}
+              y={H + 2}
+              fontSize="8.5"
+              fill="#68707C"
+              fontFamily="Inter,sans-serif"
+            >
+              {item.label}
+            </text>
+          </g>
+        )
+      })}
     </svg>
   )
 }
@@ -188,6 +287,71 @@ const riskStudents = [
   { name: 'Kabir Rao', initials: 'KR', score: 1380, concern: 'Hard Question Mastery', action: 'Plateauing', level: 'low' },
   { name: 'Meera Patel', initials: 'MP', score: 1210, concern: 'Advanced Math', action: 'Needs intervention', level: 'high' },
 ]
+
+function DashboardMetricCard({
+  label,
+  value,
+  sub,
+  purple = false,
+  borderRight = false,
+}: {
+  label: string
+  value: string
+  sub: string
+  purple?: boolean
+  borderRight?: boolean
+}) {
+  const [hovered, setHovered] = useState(false)
+
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        padding: '18px 20px',
+        borderRight: borderRight ? '1px solid #E8E7EC' : 'none',
+        background: hovered ? '#FAFAFA' : '#fff',
+        transition: 'background .15s',
+        cursor: 'default',
+      }}
+    >
+      <p
+        style={{
+          fontSize: '9px',
+          fontWeight: 700,
+          letterSpacing: '0.09em',
+          color: '#9299A3',
+          textTransform: 'uppercase',
+          marginBottom: '6px',
+        }}
+      >
+        {label}
+      </p>
+
+      <p
+        style={{
+          fontSize: '28px',
+          fontWeight: 700,
+          color: '#111318',
+          letterSpacing: '-0.04em',
+          marginBottom: '3px',
+        }}
+      >
+        {value}
+      </p>
+
+      <p
+        style={{
+          fontSize: '11px',
+          fontWeight: 500,
+          color: purple ? '#5B2BDB' : '#9299A3',
+        }}
+      >
+        {sub}
+      </p>
+    </div>
+  )
+}
 
 function HeroDashboard() {
   const [selStudent, setSelStudent] = useState(-1)
@@ -549,76 +713,446 @@ const actionCategories = [
     students: [{ name: 'Arjun Nair', pattern: 'Consistent accuracy', freq: 0, action: 'Advance to Level 5 practice' }] },
 ]
 
+type TeacherStudent = {
+  name: string
+  initials: string
+  score: number
+  section: string
+  focus: string
+  trend: number[]
+  status: 'top' | 'improve'
+  plan: string
+}
+
+const teacherStudents: TeacherStudent[] = [
+  {
+    name: 'Arjun Nair',
+    initials: 'AN',
+    score: 1450,
+    section: 'Math',
+    focus: 'Strong Algebra accuracy',
+    trend: [1300, 1340, 1380, 1420, 1450],
+    status: 'top',
+    plan: 'Hard-question mastery',
+  },
+  {
+    name: 'Kabir Rao',
+    initials: 'KR',
+    score: 1380,
+    section: 'Reading & Writing',
+    focus: 'Strong comprehension trend',
+    trend: [1240, 1280, 1320, 1360, 1380],
+    status: 'top',
+    plan: 'Advanced passage practice',
+  },
+  {
+    name: 'Aarav Mehta',
+    initials: 'AM',
+    score: 1280,
+    section: 'Math',
+    focus: 'Problem Solving gap',
+    trend: [1080, 1140, 1200, 1240, 1280],
+    status: 'improve',
+    plan: 'Targeted Problem Solving practice',
+  },
+  {
+    name: 'Meera Patel',
+    initials: 'MP',
+    score: 1210,
+    section: 'Math',
+    focus: 'Advanced Math gap',
+    trend: [1120, 1150, 1180, 1200, 1210],
+    status: 'improve',
+    plan: 'Concept reinforcement',
+  },
+  {
+    name: 'Riya Shah',
+    initials: 'RS',
+    score: 1190,
+    section: 'Reading & Writing',
+    focus: 'Craft and Structure errors',
+    trend: [1100, 1130, 1160, 1180, 1190],
+    status: 'improve',
+    plan: 'Inference and evidence drill',
+  },
+]
+
+function TeacherStudentRow({ student }: { student: TeacherStudent }) {
+  const isTop = student.status === 'top'
+
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '1.2fr 84px 1fr 110px',
+        gap: '12px',
+        alignItems: 'center',
+        padding: '13px 18px',
+        borderBottom: '1px solid #F5F5F7',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+        <div
+          style={{
+            width: '30px',
+            height: '30px',
+            borderRadius: '50%',
+            background: isTop ? '#F3F0FF' : '#F7F7F9',
+            border: `1px solid ${isTop ? '#DDD6FE' : '#E8E7EC'}`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              fontSize: '9px',
+              fontWeight: 700,
+              color: isTop ? '#5B2BDB' : '#68707C',
+            }}
+          >
+            {student.initials}
+          </span>
+        </div>
+
+        <div style={{ minWidth: 0 }}>
+          <p
+            style={{
+              fontSize: '12px',
+              fontWeight: 600,
+              color: '#111318',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {student.name}
+          </p>
+
+          <p
+            style={{
+              fontSize: '10px',
+              color: '#9299A3',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {student.section} · {student.focus}
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <p
+          style={{
+            fontSize: '16px',
+            fontWeight: 700,
+            color: isTop ? '#5B2BDB' : '#111318',
+            letterSpacing: '-0.03em',
+          }}
+        >
+          {student.score}
+        </p>
+
+        <p style={{ fontSize: '9px', color: '#9299A3' }}>/1600</p>
+      </div>
+
+      <Sparkline
+        data={student.trend}
+        color={isTop ? '#5B2BDB' : '#C8CBD0'}
+      />
+
+      <span
+        style={{
+          fontSize: '10.5px',
+          fontWeight: 600,
+          color: isTop ? '#5B2BDB' : '#68707C',
+          lineHeight: 1.35,
+        }}
+      >
+        {student.plan}
+      </span>
+    </div>
+  )
+}
+
 function TeacherAction() {
-  const [active, setActive] = useState(0)
-  const cat = actionCategories[active]
+  const [activeTab, setActiveTab] = useState<'top' | 'improve'>('improve')
+
+  const topStudents = teacherStudents.filter(
+    (student) => student.status === 'top',
+  )
+
+  const studentsToImprove = teacherStudents.filter(
+    (student) => student.status === 'improve',
+  )
+
+  const visibleStudents =
+    activeTab === 'top' ? topStudents : studentsToImprove
 
   return (
     <section style={{ padding: '120px 28px', background: '#FAF9FC' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <FadeSection>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'flex-start' }} className="two-col-grid">
-
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '80px',
+              alignItems: 'flex-start',
+            }}
+            className="two-col-grid"
+          >
             <div>
               <Label n="03 / 04">Teacher Visibility</Label>
+
               <SH style={{ marginBottom: '20px' }}>
-                Give every teacher<br />a clear <span style={{ color: '#5B2BDB' }}>next move.</span>
+                Give every teacher
+                <br />
+                a clear <span style={{ color: '#5B2BDB' }}>next move.</span>
               </SH>
+
               <Body>
-                Teachers should not have to interpret dozens of reports to figure out what a student needs next.
+                Teachers can see top-performing students and students needing
+                improvement, then build a focused plan from their latest
+                mock-test performance.
               </Body>
 
-              {/* Action categories */}
-              <div style={{ marginTop: '36px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <p style={{ fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.1em', color: '#9299A3', textTransform: 'uppercase', marginBottom: '6px' }}>Teacher Actions</p>
-                {actionCategories.map((c, i) => (
-                  <div key={i} onClick={() => setActive(i)}
-                    style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '13px 16px', border: `1px solid ${active === i ? '#DDD6FE' : '#E8E7EC'}`, borderRadius: '12px', background: active === i ? '#F3F0FF' : '#fff', cursor: 'pointer', transition: 'all .15s ease' }}
-                    onMouseEnter={e => { if (active !== i) (e.currentTarget as HTMLElement).style.background = '#FAFAFA' }}
-                    onMouseLeave={e => { if (active !== i) (e.currentTarget as HTMLElement).style.background = '#fff' }}
+              <div style={{ marginTop: '36px' }}>
+                <p
+                  style={{
+                    fontSize: '9.5px',
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                    color: '#9299A3',
+                    textTransform: 'uppercase',
+                    marginBottom: '10px',
+                  }}
+                >
+                  Teacher View
+                </p>
+
+                <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('top')}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      padding: '9px 13px',
+                      border: `1px solid ${
+                        activeTab === 'top' ? '#DDD6FE' : '#E8E7EC'
+                      }`,
+                      borderRadius: '10px',
+                      background: activeTab === 'top' ? '#F3F0FF' : '#fff',
+                      color: activeTab === 'top' ? '#5B2BDB' : '#68707C',
+                      fontSize: '11.5px',
+                      fontWeight: activeTab === 'top' ? 600 : 500,
+                      cursor: 'pointer',
+                    }}
                   >
-                    <div style={{ width: '32px', height: '32px', borderRadius: '9px', background: active === i ? 'rgba(109,74,255,0.1)' : '#F7F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'background .15s' }}>
-                      <c.Icon size={14} color={active === i ? '#5B2BDB' : '#9299A3'} strokeWidth={1.5} />
-                    </div>
-                    <div style={{ flex: 1 }}>
-                      <p style={{ fontSize: '14px', fontWeight: 700, color: active === i ? '#5B2BDB' : '#111318', letterSpacing: '-0.02em' }}>{c.label}</p>
-                      <p style={{ fontSize: '11.5px', color: '#9299A3' }}>{c.sub}</p>
-                    </div>
-                    <ChevronDown size={13} color={active === i ? '#5B2BDB' : '#9299A3'} style={{ transform: active === i ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
-                  </div>
-                ))}
+                    Top Students
+                    <span
+                      style={{
+                        minWidth: '20px',
+                        height: '20px',
+                        padding: '0 5px',
+                        borderRadius: '100px',
+                        background:
+                          activeTab === 'top' ? '#DDD6FE' : '#F7F7F9',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '10px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {topStudents.length}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('improve')}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      padding: '9px 13px',
+                      border: `1px solid ${
+                        activeTab === 'improve' ? '#DDD6FE' : '#E8E7EC'
+                      }`,
+                      borderRadius: '10px',
+                      background:
+                        activeTab === 'improve' ? '#F3F0FF' : '#fff',
+                      color:
+                        activeTab === 'improve' ? '#5B2BDB' : '#68707C',
+                      fontSize: '11.5px',
+                      fontWeight: activeTab === 'improve' ? 600 : 500,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Need Improvement
+                    <span
+                      style={{
+                        minWidth: '20px',
+                        height: '20px',
+                        padding: '0 5px',
+                        borderRadius: '100px',
+                        background:
+                          activeTab === 'improve' ? '#DDD6FE' : '#F7F7F9',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '10px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {studentsToImprove.length}
+                    </span>
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  }}
+                >
+                  {visibleStudents.map((student) => (
+                    <TeacherStudentRow
+                      key={student.name}
+                      student={student}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Student list panel */}
             <div style={{ paddingTop: '56px' }}>
-              <div key={active} style={{ background: '#fff', border: '1px solid #E8E7EC', borderRadius: '18px', overflow: 'hidden', animation: 'fadeSlideIn .3s ease' }}>
-                <div style={{ padding: '14px 18px', borderBottom: '1px solid #E8E7EC', background: '#FAFAFA', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <cat.Icon size={13} color="#5B2BDB" strokeWidth={1.5} />
-                  <p style={{ fontSize: '11px', fontWeight: 600, color: '#111318' }}>{cat.sub}</p>
+              <div
+                style={{
+                  background: '#fff',
+                  border: '1px solid #E8E7EC',
+                  borderRadius: '18px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '14px 18px',
+                    borderBottom: '1px solid #E8E7EC',
+                    background:
+                      activeTab === 'top' ? '#F3F0FF' : '#FAFAFA',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  {activeTab === 'top' ? (
+                    <TrendingUp size={14} color="#5B2BDB" />
+                  ) : (
+                    <AlertTriangle size={14} color="#5B2BDB" />
+                  )}
+
+                  <p
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: '#111318',
+                    }}
+                  >
+                    {activeTab === 'top'
+                      ? 'Students ready for advanced work'
+                      : 'Students requiring an intervention plan'}
+                  </p>
                 </div>
 
-                {/* Column headers */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 80px 60px 1fr', gap: '0', padding: '8px 18px', borderBottom: '1px solid #E8E7EC', background: '#FAFAFA' }}>
-                  {['Student', 'Pattern', 'Freq.', 'Action'].map(h => (
-                    <p key={h} style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.08em', color: '#C8CBD0', textTransform: 'uppercase' }}>{h}</p>
+                <div
+                  style={{
+                    padding: '18px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
+                  }}
+                >
+                  {[
+                    activeTab === 'top'
+                      ? ['Review', 'Identify students ready for harder questions.']
+                      : ['Review', 'Open the latest domain and subdomain results.'],
+
+                    activeTab === 'top'
+                      ? ['Assign', 'Give advanced Math and Reading practice.']
+                      : ['Assign', 'Create targeted practice for the main weakness.'],
+
+                    activeTab === 'top'
+                      ? ['Track', 'Compare the next mock-test score trend.']
+                      : ['Reassess', 'Use the next mock test to measure improvement.'],
+                  ].map(([label, description]) => (
+                    <div
+                      key={label}
+                      style={{
+                        display: 'flex',
+                        gap: '10px',
+                        padding: '10px 12px',
+                        border: '1px solid #E8E7EC',
+                        borderRadius: '10px',
+                        background: '#FAFAFA',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          color: '#5B2BDB',
+                          minWidth: '44px',
+                        }}
+                      >
+                        {label}
+                      </span>
+
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          color: '#68707C',
+                          lineHeight: 1.45,
+                        }}
+                      >
+                        {description}
+                      </span>
+                    </div>
                   ))}
-                </div>
 
-                {cat.students.map((s, i) => (
-                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 80px 60px 1fr', gap: '0', padding: '12px 18px', borderBottom: i < cat.students.length - 1 ? '1px solid #F5F5F7' : 'none', alignItems: 'center' }}>
-                    <span style={{ fontSize: '12.5px', fontWeight: 500, color: '#111318' }}>{s.name}</span>
-                    <span style={{ fontSize: '11px', color: '#68707C' }}>{s.pattern}</span>
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: s.freq > 0 ? '#5B2BDB' : '#9299A3' }}>{s.freq > 0 ? s.freq : '—'}</span>
-                    <span style={{ fontSize: '11px', color: '#5B2BDB', fontWeight: 500 }}>{s.action}</span>
-                  </div>
-                ))}
-
-                <div style={{ padding: '12px 18px', borderTop: '1px solid #E8E7EC', background: '#FAFAFA' }}>
-                  <a href="#" style={{ fontSize: '11.5px', color: '#5B2BDB', fontWeight: 500, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', transition: 'gap .15s' }}
-                    onMouseEnter={e => (e.currentTarget.style.gap = '8px')}
-                    onMouseLeave={e => (e.currentTarget.style.gap = '4px')}
-                  >See all {cat.count} students <ArrowRight size={11} /></a>
+                  <button
+                    type="button"
+                    style={{
+                      marginTop: '2px',
+                      width: '100%',
+                      padding: '10px',
+                      background: '#111318',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '10px',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'background .18s',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = '#5B2BDB'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = '#111318'
+                    }}
+                  >
+                    {activeTab === 'top'
+                      ? 'Plan advanced practice →'
+                      : 'Plan student interventions →'}
+                  </button>
                 </div>
               </div>
             </div>
@@ -636,62 +1170,221 @@ function MeasureImprovement() {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setChartAnim(true) }, { threshold: 0.2 })
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setChartAnim(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+
+    if (ref.current) observer.observe(ref.current)
+
+    return () => observer.disconnect()
   }, [])
 
   const metrics = [
-    { label: 'Average Score Improvement', value: '+78 pts', sub: 'Across current cohort' },
-    { label: 'Student Improvement Rate', value: '69.7%', sub: '287 of 412 students', purple: true },
-    { label: 'Requiring Intervention', value: '34', sub: 'Active cases' },
-    { label: 'Consistent Growth', value: '211', sub: 'Steady upward trend', purple: true },
+    {
+      label: 'Latest Total Score',
+      value: '1,280',
+      sub: 'Across latest mock test',
+      purple: true,
+    },
+    {
+      label: 'Reading & Writing',
+      value: '680',
+      sub: '+120 points since Mock 1',
+      purple: true,
+    },
+    {
+      label: 'Math',
+      value: '600',
+      sub: '+80 points since Mock 1',
+      purple: false,
+    },
+    {
+      label: 'Score Improvement',
+      value: '+200',
+      sub: 'Total points gained',
+      purple: true,
+    },
   ]
 
   return (
     <section style={{ padding: '120px 28px', background: '#fff' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <FadeSection>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'flex-start' }} className="two-col-grid">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '80px',
+              alignItems: 'flex-start',
+            }}
+            className="two-col-grid"
+          >
             <div>
               <Label n="04 / 04">Systemic Score Improvement</Label>
+
               <SH style={{ marginBottom: '20px' }}>
-                Don't just track students.<br />
-                <span style={{ color: '#5B2BDB' }}>Track your program.</span>
+                Don't just track students.
+                <br />
+                <span style={{ color: '#5B2BDB' }}>
+                  Track every mock test.
+                </span>
               </SH>
+
               <Body>
-                See whether interventions are improving student performance across your institution — not just whether students are completing tests.
+                Follow score movement across mock-test attempts and see whether
+                Reading & Writing, Math, and total performance are improving.
               </Body>
 
-              <div style={{ marginTop: '36px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {metrics.map(m => (
-                  <div key={m.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', border: '1px solid #E8E7EC', borderRadius: '12px', background: '#FAFAFA' }}>
+              <div
+                style={{
+                  marginTop: '36px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                }}
+              >
+                {metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      padding: '12px 16px',
+                      border: '1px solid #E8E7EC',
+                      borderRadius: '12px',
+                      background: '#FAFAFA',
+                    }}
+                  >
                     <div>
-                      <p style={{ fontSize: '10px', fontWeight: 600, color: '#9299A3', marginBottom: '2px' }}>{m.label}</p>
-                      <p style={{ fontSize: '11px', color: '#9299A3' }}>{m.sub}</p>
+                      <p
+                        style={{
+                          fontSize: '10px',
+                          fontWeight: 600,
+                          color: '#9299A3',
+                          marginBottom: '2px',
+                        }}
+                      >
+                        {metric.label}
+                      </p>
+
+                      <p style={{ fontSize: '11px', color: '#9299A3' }}>
+                        {metric.sub}
+                      </p>
                     </div>
-                    <p style={{ fontSize: '20px', fontWeight: 700, color: m.purple ? '#5B2BDB' : '#111318', letterSpacing: '-0.03em' }}>{m.value}</p>
+
+                    <p
+                      style={{
+                        fontSize: '20px',
+                        fontWeight: 700,
+                        color: metric.purple ? '#5B2BDB' : '#111318',
+                        letterSpacing: '-0.03em',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {metric.value}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Chart */}
             <div ref={ref}>
-              <div style={{ background: '#fff', border: '1px solid #E8E7EC', borderRadius: '18px', padding: '22px' }}>
-                <p style={{ fontSize: '11px', fontWeight: 600, color: '#111318', marginBottom: '18px' }}>Average SAT Score — Program Trajectory</p>
+              <div
+                style={{
+                  background: '#fff',
+                  border: '1px solid #E8E7EC',
+                  borderRadius: '18px',
+                  padding: '22px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    marginBottom: '12px',
+                  }}
+                >
+                  <div>
+                    <p
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: '#111318',
+                        marginBottom: '3px',
+                      }}
+                    >
+                      Mock Test Progress
+                    </p>
+
+                    <p style={{ fontSize: '10.5px', color: '#9299A3' }}>
+                      All students average
+                    </p>
+                  </div>
+
+                  <div
+                    style={{
+                      padding: '7px 10px',
+                      background: '#F3F0FF',
+                      border: '1px solid #DDD6FE',
+                      borderRadius: '9px',
+                      textAlign: 'right',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontSize: '8px',
+                        color: '#9299A3',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.07em',
+                        marginBottom: '2px',
+                      }}
+                    >
+                      Latest total
+                    </p>
+
+                    <p
+                      style={{
+                        fontSize: '16px',
+                        fontWeight: 700,
+                        color: '#5B2BDB',
+                      }}
+                    >
+                      1,280
+                    </p>
+                  </div>
+                </div>
+
                 <ImprovementChart animated={chartAnim} />
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '8px', marginTop: '20px' }}>
-                  {[
-                    { label: 'Baseline', val: '1,190', muted: true },
-                    { label: 'Current', val: '1,326', purple: true },
-                    { label: 'Target', val: '1,400', muted: true },
-                  ].map(s => (
-                    <div key={s.label} style={{ padding: '12px 14px', border: `1px solid ${s.purple ? '#DDD6FE' : '#E8E7EC'}`, borderRadius: '10px', background: s.purple ? '#F3F0FF' : '#FAFAFA', textAlign: 'center' }}>
-                      <p style={{ fontSize: '9px', fontWeight: 600, color: '#9299A3', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '4px' }}>{s.label}</p>
-                      <p style={{ fontSize: '18px', fontWeight: 700, color: s.purple ? '#5B2BDB' : '#111318', letterSpacing: '-0.03em' }}>{s.val}</p>
-                    </div>
-                  ))}
+
+                <div
+                  style={{
+                    marginTop: '14px',
+                    padding: '11px 13px',
+                    background: '#F3F0FF',
+                    border: '1px solid #DDD6FE',
+                    borderRadius: '10px',
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: '10.5px',
+                      lineHeight: 1.5,
+                      color: '#68707C',
+                    }}
+                  >
+                    Compare every mock-test attempt to identify score growth,
+                    plateaus, and areas that still need intervention.
+                  </p>
                 </div>
               </div>
             </div>
